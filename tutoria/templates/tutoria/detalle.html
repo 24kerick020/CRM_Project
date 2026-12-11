@@ -1,0 +1,27 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<h1>{{ titulo }}</h1>
+
+<section class="panel">
+
+    <dl>
+
+        {% for nombre, valor in datos %}
+
+        <dt>{{ nombre }}</dt>
+
+        <dd>{{ valor|linebreaksbr }}</dd>
+
+        {% endfor %}
+
+    </dl>
+
+    <a class="button secondary" href="{% url 'modulo' slug %}">
+        Volver al listado
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<h1>{{ titulo }}</h1>
+
+{% for nombre, filas in secciones %}
+
+<section class="panel">
+
+    <h2>{{ nombre }}</h2>
+
+    {% for fila in filas %}
+
+    <div class="history-item">
+
+        {% for dato in fila %}
+
+        <p>{{ dato }}</p>
+
+        {% endfor %}
+
+    </div>
+
+    {% empty %}
+
+    <p class="muted">No hay registros.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endfor %}
+
+<a class="button secondary" href="{% url 'modulo' 'casos' %}">
+    Volver a casos
+</a>
+
+{% endblock %}

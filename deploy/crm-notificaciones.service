@@ -1,0 +1,13 @@
+[Unit]
+Description=Sincronizacion de notificaciones CRM
+
+[Service]
+Type=oneshot
+User=crm
+Group=crm
+WorkingDirectory=/opt/crm/app
+Environment=DJANGO_SETTINGS_MODULE=tutor360_project.production
+ExecStart=/opt/crm/app/.venv/bin/python manage.py sincronizar_notificaciones
+ExecStart=/opt/crm/app/.venv/bin/python manage.py flushexpiredtokens
+UMask=0077
+NoNewPrivileges=true

@@ -1,0 +1,77 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<p class="eyebrow">RESUMEN INSTITUCIONAL</p>
+
+<h1>Panel principal</h1>
+
+<p class="muted">
+    Indicadores de tutoría y acompañamiento estudiantil.
+</p>
+
+<div class="cards">
+
+    {% for nombre, valor in cards %}
+
+    <article class="indicator">
+
+        <span>{{ nombre }}</span>
+
+        <strong>{{ valor }}</strong>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+{% if puede_alertas %}
+
+<section class="panel">
+
+    <div class="heading">
+
+        <h2>Alertas y pendientes</h2>
+
+        <form method="post" action="{% url 'actualizar_alertas' %}">
+
+            {% csrf_token %}
+
+            <button class="button">
+                Actualizar alertas
+            </button>
+
+        </form>
+
+    </div>
+
+    {% for estudiante, texto, clave in pendientes %}
+
+    <div class="alert-item">
+        {{ texto }}
+    </div>
+
+    {% empty %}
+
+    <p class="muted">
+        No existen pendientes detectados.
+    </p>
+
+    {% endfor %}
+
+</section>
+
+{% endif %}
+
+<p class="muted">
+
+    Indicadores obtenidos de SQLite según los permisos de acceso.
+
+    La permanencia se calcula entre estudiantes con registros
+    de continuidad, retiro o reincorporación.
+
+</p>
+
+{% include 'dashboard/graficos.html' %}
+{% endblock %}

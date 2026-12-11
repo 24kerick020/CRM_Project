@@ -1,0 +1,56 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<div class="heading">
+
+    <div>
+        <p class="eyebrow">CONTROL DE ACCESO</p>
+        <h1>Roles y permisos</h1>
+    </div>
+
+    <form method="post" action="{% url 'usuarios:restaurar_roles' %}">
+
+        {% csrf_token %}
+
+        <button class="button">
+            Restablecer permisos institucionales
+        </button>
+
+    </form>
+
+</div>
+
+<div class="cards">
+
+    {% for grupo in grupos %}
+
+    <article class="panel">
+
+        <h2>{{ grupo.name }}</h2>
+
+        <p>Usuarios: {{ grupo.user_set.count }}</p>
+
+        <p>Permisos: {{ grupo.permissions.count }}</p>
+
+        <details>
+
+            <summary>Consultar permisos</summary>
+
+            {% for permiso in grupo.permissions.all %}
+
+            <div class="history-item">
+                {{ permiso.name }}
+            </div>
+
+            {% endfor %}
+
+        </details>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

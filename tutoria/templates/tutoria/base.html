@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>
+        {{ titulo }} | CRM Tutoría y Acompañamiento Estudiantil
+    </title>
+
+    <link rel="icon"
+          href="{% static 'tutoria/img/logo-crm.svg' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'tutoria/vendor/bootstrap/bootstrap.min.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'tutoria/css/estilos.css' %}">
+
+</head>
+
+<body>
+
+<a class="crm-skip-link" href="#contenido">
+    Ir al contenido principal
+</a>
+
+<div class="layout">
+
+    <aside class="sidebar" id="crm-sidebar">
+
+        <a class="brand" href="{% url 'inicio' %}">
+
+            <img class="crm-logo"
+                 src="{% static 'tutoria/img/logo-crm.svg' %}"
+                 alt="Símbolo del CRM académico">
+
+            <span>
+                CRM Tutoría y Acompañamiento Estudiantil
+            </span>
+
+        </a>
+
+        <p class="institucion">IES Público Chancay</p>
+
+        <nav aria-label="Menú principal">
+
+            <div class="menu-label">GENERAL</div>
+
+            <a href="{% url 'inicio' %}">
+                Panel principal
+            </a>
+
+            <a href="{% url 'usuarios:perfil' %}">
+                Mi perfil
+            </a>
+
+            <a href="{% url 'notificaciones:bandeja' %}">
+                Notificaciones ({{ crm_notificaciones }})
+            </a>
+
+            <div class="menu-label">GESTIÓN TUTORIAL</div>
+
+            {% if puede_tutores %}
+
+            <a href="{% url 'lista_tutores' %}">
+                Gestión de tutores
+            </a>
+
+            {% endif %}
+
+            {% for slug, nombre in menu %}
+
+            <a href="{% url 'modulo' slug %}">
+                {{ nombre }}
+            </a>
+
+            {% endfor %}
+
+            {% if request.user.is_superuser or perms.tutoria.view_historial %}
+
+            <div class="menu-label">REPORTES</div>
+
+            <a href="{% url 'reportes:centro' %}">
+                Centro de reportes
+            </a>
+
+            {% endif %}
+
+            <a href="{% url 'interoperabilidad:api-root' %}">
+                API REST
+            </a>
+
+            {% if request.user.is_superuser %}
+
+            <div class="menu-label">ADMINISTRACIÓN</div>
+
+            <a href="{% url 'usuarios:listado' %}">
+                Gestión de usuarios
+            </a>
+
+            <a href="{% url 'usuarios:roles' %}">
+                Roles y permisos
+            </a>
+
+            <a href="{% url 'auditoria:listado' %}">
+                Auditoría detallada
+            </a>
+
+            <a href="{% url 'admin:index' %}">
+                Administración técnica
+            </a>
+
+            {% endif %}
+
+        </nav>
+
+    </aside>
+
+    <main>
+
+        <header class="topbar">
+
+            <button type="button"
+                    id="crm-menu-boton"
+                    class="button secondary crm-menu-boton"
+                    aria-expanded="false"
+                    aria-controls="crm-sidebar">
+
+                Menú
+
+            </button>
+
+            <span>Gestión institucional</span>
+
+            <div class="usuario">
+
+                <a href="{% url 'usuarios:perfil' %}">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </a>
+
+                <form method="post" action="{% url 'logout' %}">
+
+                    {% csrf_token %}
+
+                    <button class="button secondary">
+                        Cerrar sesión
+                    </button>
+
+                </form>
+
+            </div>
+
+        </header>
+
+        <section class="content" id="contenido" tabindex="-1">
+
+            {% for message in messages %}
+
+            <div class="notice" role="status">
+                {{ message }}
+            </div>
+
+            {% endfor %}
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+        <footer class="footer">
+            CRM Tutoría y Acompañamiento Estudiantil
+        </footer>
+
+    </main>
+
+</div>
+
+<script defer
+        src="{% static 'tutoria/vendor/bootstrap/bootstrap.bundle.min.js' %}">
+</script>
+
+<script defer
+        src="{% static 'tutoria/js/interfaz.js' %}">
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<div class="heading">
+
+    <h1>Gestión de tutores</h1>
+
+    {% if crear %}
+
+    <a class="button" href="{% url 'registrar_tutor' %}">
+        + Nuevo tutor
+    </a>
+
+    {% endif %}
+
+</div>
+
+<section class="panel">
+
+    <form method="get" class="search">
+
+        <label for="q">Buscar tutor</label>
+
+        <input id="q" name="q" value="{{ q }}">
+
+        <button class="button">Buscar</button>
+
+    </form>
+
+    <div class="tablewrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Código docente</th>
+                    <th>Docente</th>
+                    <th>Especialidad</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for tutor in pagina %}
+
+                <tr>
+
+                    <td>{{ tutor.codigo_docente }}</td>
+
+                    <td>
+                        {{ tutor.usuario.get_full_name|default:tutor.usuario.username }}
+                    </td>
+
+                    <td>{{ tutor.especialidad }}</td>
+
+                    <td>{{ tutor.telefono_institucional }}</td>
+
+                    <td>
+
+                        {% if tutor.usuario.is_active %}
+
+                        <span class="estado activo">Activo</span>
+
+                        {% else %}
+
+                        <span class="estado inactivo">Inactivo</span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if editar_tutores %}
+
+                        <a href="{% url 'editar_tutor' tutor.pk %}">
+                            Editar
+                        </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="empty">
+                        No hay tutores registrados.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% include 'tutoria/paginacion.html' %}
+
+</section>
+
+{% endblock %}

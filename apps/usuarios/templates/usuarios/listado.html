@@ -1,0 +1,170 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<div class="heading">
+
+    <div>
+        <p class="eyebrow">ADMINISTRACIÓN</p>
+        <h1>Gestión de usuarios</h1>
+    </div>
+
+    <a class="button" href="{% url 'usuarios:nuevo' %}">
+        + Nuevo usuario
+    </a>
+
+</div>
+
+<section class="panel">
+
+    <form method="get" class="search">
+
+        <input name="q" value="{{ q }}"
+               aria-label="Buscar usuario"
+               placeholder="Usuario, nombre o correo">
+
+        <select name="rol" aria-label="Filtrar por rol">
+
+            <option value="">Todos los roles</option>
+
+            {% for nombre in roles_disponibles %}
+
+            <option value="{{ nombre }}"
+                {% if rol == nombre %}selected{% endif %}>
+
+                {{ nombre }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <select name="estado" aria-label="Filtrar por estado">
+
+            <option value="">Todos los estados</option>
+
+            <option value="activo"
+                {% if estado == 'activo' %}selected{% endif %}>
+                Activo
+            </option>
+
+            <option value="inactivo"
+                {% if estado == 'inactivo' %}selected{% endif %}>
+                Inactivo
+            </option>
+
+        </select>
+
+        <button class="button">Buscar</button>
+
+        <a href="{% url 'usuarios:listado' %}">
+            Limpiar
+        </a>
+
+    </form>
+
+    <p>{{ pagina.paginator.count }} cuentas institucionales</p>
+
+    <div class="tablewrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Usuario</th>
+                    <th scope="col">Nombre completo</th>
+                    <th scope="col">Correo</th>
+                    <th scope="col">Rol</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for cuenta in pagina %}
+
+                <tr>
+
+                    <td>{{ cuenta.username }}</td>
+
+                    <td>{{ cuenta.get_full_name }}</td>
+
+                    <td>{{ cuenta.email }}</td>
+
+                    <td>
+
+                        {% for grupo in cuenta.groups.all %}
+                            {{ grupo.name }}
+                        {% empty %}
+                            Sin rol
+                        {% endfor %}
+
+                    </td>
+
+                    <td>
+
+                        {% if cuenta.is_active %}
+
+                        <span class="estado activo">
+                            Activo
+                        </span>
+
+                        {% else %}
+
+                        <span class="estado inactivo">
+                            Inactivo
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'usuarios:editar' cuenta.pk %}">
+                            Editar
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">No existen usuarios.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="pagination">
+
+        {% if pagina.has_previous %}
+        <a href="?page={{ pagina.previous_page_number }}&q={{ q|urlencode }}&rol={{ rol|urlencode }}&estado={{ estado }}">
+            Anterior
+        </a>
+        {% endif %}
+
+        Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}
+
+        {% if pagina.has_next %}
+        <a href="?page={{ pagina.next_page_number }}&q={{ q|urlencode }}&rol={{ rol|urlencode }}&estado={{ estado }}">
+            Siguiente
+        </a>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

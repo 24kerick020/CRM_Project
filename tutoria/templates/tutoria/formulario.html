@@ -1,0 +1,57 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<p class="eyebrow">FORMULARIO INSTITUCIONAL</p>
+
+<h1>{{ titulo }}</h1>
+
+<section class="panel">
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="formgrid">
+
+            {% for campo in form %}
+
+            <div class="field">
+
+                {{ campo.label_tag }}
+
+                {{ campo }}
+
+                {% if campo.help_text %}
+
+                <small>{{ campo.help_text }}</small>
+
+                {% endif %}
+
+                {{ campo.errors }}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="actions">
+
+            <a class="button secondary" href="{{ volver }}">
+                Cancelar
+            </a>
+
+            <button class="button" type="submit">
+                Guardar registro
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

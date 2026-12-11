@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Acceso institucional | CRM Estudiantil</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'tutoria/css/estilos.css' %}">
+
+</head>
+
+<body class="login">
+
+    <section class="login-panel">
+
+        <p class="eyebrow">IES PÚBLICO CHANCAY</p>
+
+        <h1>CRM Tutoría y Acompañamiento Estudiantil</h1>
+
+        <p class="muted">
+            Sistema de gestión y acompañamiento institucional
+        </p>
+
+        <hr>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button class="button" type="submit">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+<p class="text-center mt-3">
+    <a href="{% url 'usuarios:password_reset' %}">
+        ¿Olvidaste tu contraseña?
+    </a>
+</p>
+
+
+    </section>
+
+</body>
+</html>

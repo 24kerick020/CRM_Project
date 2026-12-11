@@ -1,0 +1,91 @@
+tutor_crm_env/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+.env
+.vscode/
+
+
+# PROTECCION CRM
+
+.venv/
+venv/
+tutor_crm_env/
+
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+!.env.example
+
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+respaldos/
+media/
+staticfiles/
+*.log
+
+.vscode/
+.coverage
+.pytest_cache/
+
+# PRIVACIDAD FINAL CRM
+
+.env
+.env.*
+!.env.example
+
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+respaldos/
+media/
+staticfiles/
+tutor_crm_env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+*.pem
+*.key
+
+# Entornos virtuales
+tutor_crm_env/
+tutor_crm_env_respaldo_*/
+.venv/
+venv/
+
+# Archivos de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Bases de datos SQLite
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos privados
+respaldos/
+media/
+*.log
+*.pem
+*.key
+
+# Archivos generados
+staticfiles/
+.vscode/
+

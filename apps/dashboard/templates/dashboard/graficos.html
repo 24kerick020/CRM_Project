@@ -1,0 +1,67 @@
+{% load static %}
+
+<section class="crm-dashboard-charts">
+
+    <article class="panel">
+
+        <h2>Indicadores de acompañamiento</h2>
+
+        <p class="muted">
+            Resumen de los registros autorizados.
+        </p>
+
+        <p id="crm-graficos-aviso" role="status"></p>
+
+        <div class="crm-chart-area">
+
+            <canvas
+                id="crm-grafico-barras"
+                role="img"
+                aria-label="Grafico de indicadores de tutoría">
+
+                Consulte las tarjetas superiores.
+
+            </canvas>
+
+        </div>
+
+    </article>
+
+    <article class="panel">
+
+        <h2>Distribución de casos</h2>
+
+        <p class="muted">
+            Casos activos, derivados y cerrados.
+        </p>
+
+        <p id="crm-casos-aviso" role="status"></p>
+
+        <div class="crm-chart-area">
+
+            <canvas
+                id="crm-grafico-casos"
+                role="img"
+                aria-label="Distribución de casos">
+
+                Consulte las tarjetas superiores.
+
+            </canvas>
+
+        </div>
+
+    </article>
+
+</section>
+
+{{ cards|json_script:"crm-datos-dashboard" }}
+
+<script
+    defer
+    src="{% static 'dashboard/vendor/chart.umd.min.js' %}">
+</script>
+
+<script
+    defer
+    src="{% static 'dashboard/js/dashboard.js' %}">
+</script>

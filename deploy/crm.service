@@ -1,0 +1,19 @@
+[Unit]
+Description=CRM Tutoria y Acompanamiento Estudiantil
+After=network.target
+
+[Service]
+Type=simple
+User=crm
+Group=crm
+WorkingDirectory=/opt/crm/app
+Environment=DJANGO_SETTINGS_MODULE=tutor360_project.production
+ExecStart=/opt/crm/app/.venv/bin/gunicorn --config gunicorn.conf.py tutor360_project.wsgi:application
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

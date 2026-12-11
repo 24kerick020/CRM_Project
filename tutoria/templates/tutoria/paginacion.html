@@ -1,0 +1,32 @@
+<nav class="pagination" aria-label="Paginación de resultados">
+
+    {% if pagina.has_previous %}
+
+    <a class="button secondary"
+       href="?page={{ pagina.previous_page_number }}{% if filtro_query %}&{{ filtro_query }}{% else %}&q={{ q|urlencode }}{% endif %}">
+
+        Anterior
+
+    </a>
+
+    {% endif %}
+
+    <span>
+
+        Página {{ pagina.number }}
+        de {{ pagina.paginator.num_pages }}
+
+    </span>
+
+    {% if pagina.has_next %}
+
+    <a class="button secondary"
+       href="?page={{ pagina.next_page_number }}{% if filtro_query %}&{{ filtro_query }}{% else %}&q={{ q|urlencode }}{% endif %}">
+
+        Siguiente
+
+    </a>
+
+    {% endif %}
+
+</nav>

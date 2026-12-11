@@ -1,0 +1,67 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<p class="eyebrow">SEGURIDAD Y CONTROL</p>
+<h1>Auditoría institucional</h1>
+
+<section class="panel">
+
+    <form method="get" class="search">
+
+        <label for="q">Entidad</label>
+
+        <input id="q" name="q" value="{{ q }}"
+               placeholder="Buscar entidad">
+
+        <button class="button">Buscar</button>
+
+    </form>
+
+    <div class="tablewrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Usuario</th>
+                    <th scope="col">Entidad</th>
+                    <th scope="col">Registro</th>
+                    <th scope="col">Operación</th>
+                    <th scope="col">Cambios</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for evento in pagina %}
+
+                <tr>
+                    <td>{{ evento.fecha|date:"d/m/Y H:i" }}</td>
+                    <td>{{ evento.actor.username }}</td>
+                    <td>{{ evento.entidad }}</td>
+                    <td>{{ evento.registro }}</td>
+                    <td>{{ evento.accion }}</td>
+                    <td>{{ evento.cambios }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">Sin operaciones registradas.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% include 'tutoria/paginacion.html' %}
+
+</section>
+
+{% endblock %}

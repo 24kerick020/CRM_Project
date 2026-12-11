@@ -1,0 +1,72 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<h1>Mi perfil</h1>
+
+<section class="panel">
+
+    <h2>Información de la cuenta</h2>
+
+    <dl>
+
+        <dt>Usuario</dt>
+        <dd>{{ request.user.username }}</dd>
+
+        <dt>Correo institucional</dt>
+        <dd>{{ request.user.email|default:"Sin registrar" }}</dd>
+
+        <dt>Rol</dt>
+
+        <dd>
+
+            {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+            {% empty %}
+                Sin rol institucional asignado
+            {% endfor %}
+
+        </dd>
+
+    </dl>
+
+    <a class="button secondary"
+       href="{% url 'usuarios:password_change' %}">
+        Cambiar contraseña
+    </a>
+
+</section>
+
+<section class="panel">
+
+    <h2>Información personal</h2>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="formgrid">
+
+            {% for campo in form %}
+
+            <div class="field">
+                {{ campo.label_tag }}
+                {{ campo }}
+                {{ campo.errors }}
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="actions">
+            <button class="button">Guardar cambios</button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

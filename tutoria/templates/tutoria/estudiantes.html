@@ -1,0 +1,227 @@
+{% extends 'tutoria/base.html' %}
+
+{% block title %}
+Gestión de estudiantes
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between
+            align-items-center gap-3 mb-4">
+
+    <div>
+
+        <h2>Gestión de estudiantes</h2>
+
+        <p class="text-muted">
+            Administración de información estudiantil
+        </p>
+
+    </div>
+
+    {% if perms.tutoria.add_estudiante %}
+
+    <a href="{% url 'registrar_estudiante' %}"
+       class="btn btn-primary">
+
+        + Nuevo estudiante
+
+    </a>
+
+    {% endif %}
+
+</div>
+
+<div class="tarjeta mb-4">
+
+    <small>Total de estudiantes</small>
+
+    <h2>{{ total }}</h2>
+
+</div>
+
+<div class="tarjeta">
+
+    <form method="get" class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+            <input type="search"
+                   name="buscar"
+                   class="form-control"
+                   placeholder="Nombre, DNI o correo"
+                   aria-label="Buscar estudiante"
+                   value="{{ buscar }}">
+
+        </div>
+
+        <div class="col-md-3">
+
+            <select name="programa"
+                    class="form-select"
+                    aria-label="Programa de estudios">
+
+                <option value="">
+                    Todos los programas
+                </option>
+
+                {% for valor, etiqueta in programas %}
+
+                <option value="{{ valor }}"
+                    {% if programa == valor %}selected{% endif %}>
+
+                    {{ etiqueta }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <select name="condicion"
+                    class="form-select"
+                    aria-label="Condición estudiantil">
+
+                <option value="">
+                    Todas las condiciones
+                </option>
+
+                {% for valor, etiqueta in condiciones %}
+
+                <option value="{{ valor }}"
+                    {% if condicion == valor %}selected{% endif %}>
+
+                    {{ etiqueta }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary w-100">
+                Buscar
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover">
+
+            <thead class="table-light">
+
+                <tr>
+                    <th>DNI</th>
+                    <th>Estudiante</th>
+                    <th>Programa</th>
+                    <th>Ciclo</th>
+                    <th>Condición</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for estudiante in pagina %}
+
+                <tr>
+
+                    <td>{{ estudiante.dni }}</td>
+
+                    <td>
+                        {{ estudiante.nombre }}
+                        {{ estudiante.apellido }}
+                    </td>
+
+                    <td>
+                        {{ estudiante.get_programa_estudios_display }}
+                    </td>
+
+                    <td>{{ estudiante.ciclo }}</td>
+
+                    <td>
+                        {{ estudiante.get_condicion_display }}
+                    </td>
+
+                    <td>
+
+                        {% if perms.tutoria.change_estudiante %}
+
+                        <a class="btn btn-sm btn-outline-primary"
+                           href="{% url 'editar_estudiante' estudiante.pk %}">
+
+                            Editar
+
+                        </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center py-4">
+                        No se encontraron estudiantes.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="d-flex justify-content-between
+                align-items-center mt-3">
+
+        {% if pagina.has_previous %}
+
+        <a class="btn btn-outline-secondary"
+           href="?page={{ pagina.previous_page_number }}&buscar={{ buscar|urlencode }}&programa={{ programa|urlencode }}&condicion={{ condicion|urlencode }}">
+
+            Anterior
+
+        </a>
+
+        {% endif %}
+
+        <span>
+            Página {{ pagina.number }}
+            de {{ pagina.paginator.num_pages }}
+        </span>
+
+        {% if pagina.has_next %}
+
+        <a class="btn btn-outline-secondary"
+           href="?page={{ pagina.next_page_number }}&buscar={{ buscar|urlencode }}&programa={{ programa|urlencode }}&condicion={{ condicion|urlencode }}">
+
+            Siguiente
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Respaldo de SQLite del CRM
+
+[Service]
+Type=oneshot
+User=crm
+Group=crm
+WorkingDirectory=/opt/crm/app
+ExecStart=/opt/crm/app/.venv/bin/python gestionar_respaldo.py crear
+UMask=0077
+NoNewPrivileges=true

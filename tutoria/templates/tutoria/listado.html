@@ -1,0 +1,160 @@
+{% extends 'tutoria/base.html' %}
+
+{% block content %}
+
+<div class="heading">
+
+    <div>
+
+        <p class="eyebrow">GESTIÓN INSTITUCIONAL</p>
+
+        <h1>{{ titulo }}</h1>
+
+    </div>
+
+    {% if crear %}
+
+    <a class="button" href="{% url 'crear_registro' slug %}">
+        + Nuevo registro
+    </a>
+
+    {% endif %}
+
+</div>
+
+<section class="panel">
+
+    <form method="get" class="search">
+
+        <label for="q">Buscar</label>
+
+        <input
+            id="q"
+            name="q"
+            value="{{ q }}"
+            placeholder="Buscar texto o identificador">
+
+        
+{% for filtro in filtros %}
+
+<div class="crm-filtro">
+
+    <label for="{{ filtro.nombre }}">
+        {{ filtro.etiqueta }}
+    </label>
+
+    <select id="{{ filtro.nombre }}"
+            name="{{ filtro.nombre }}">
+
+        <option value="">Todos</option>
+
+        {% for valor, etiqueta in filtro.opciones %}
+
+        <option value="{{ valor }}"
+            {% if filtro.seleccionado == valor %}selected{% endif %}>
+
+            {{ etiqueta }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+</div>
+
+{% endfor %}
+<button class="button">Buscar</button>
+
+        <a href="{% url 'modulo' slug %}">Limpiar</a>
+
+    </form>
+
+    <p class="muted">
+        {{ pagina.paginator.count }} registros autorizados
+    </p>
+
+    <div class="tablewrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    {% for columna in columnas %}
+                    <th>{{ columna }}</th>
+                    {% endfor %}
+
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for fila in filas %}
+
+                <tr>
+
+                    {% for valor in fila.values %}
+
+                    <td>{{ valor }}</td>
+
+                    {% endfor %}
+
+                    <td class="table-actions">
+
+                        <a href="{% url 'detalle_registro' slug fila.pk %}">
+                            Ver
+                        </a>
+
+                        {% if fila.editar %}
+
+                        <a href="{% url 'editar_registro' slug fila.pk %}">
+                            Editar
+                        </a>
+
+                        {% endif %}
+
+                        {% if fila.historial %}
+
+<a href="{% url 'reportes:qr_caso' fila.pk %}">
+
+    Código QR
+
+</a>
+
+
+                        <a href="{% url 'historial_caso' fila.pk %}">
+                            Historial
+                        </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="99" class="empty">
+                        No existen registros disponibles.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% include 'tutoria/paginacion.html' %}
+
+</section>
+
+{% endblock %}
